@@ -35,3 +35,14 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Secrets ###
+.env
+.env.*
+!.env.example
+
+### macOS ###
+.DS_Store
+
+### Harbor local ###
+harbor/values-local.yaml
