@@ -61,3 +61,8 @@ jacocoTestReport {
         html.required = true
     }
 }
+
+// Docker 빌드처럼 .git 폴더가 없는 환경에서도 빌드가 실패하지 않도록
+gitProperties {
+    failOnNoGitDirectory = false
+}
