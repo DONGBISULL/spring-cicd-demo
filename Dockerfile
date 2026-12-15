@@ -22,5 +22,9 @@ RUN groupadd --system spring && useradd --system --gid spring spring
 COPY --from=build /workspace/build/libs/*.jar app.jar
 USER spring
 
+# 기본 프로필은 prod, 실행 시 -e SPRING_PROFILES_ACTIVE=dev 처럼 바꿀 수 있음
+ENV SPRING_PROFILES_ACTIVE=prod
+
 EXPOSE 8080
+
 ENTRYPOINT ["java", "-jar", "app.jar"]

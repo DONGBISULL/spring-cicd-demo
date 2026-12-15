@@ -2,7 +2,8 @@
 .github
 .gradle
 .idea
-build
+build/*
+!build/libs
 harbor
 .env
 .env.*
