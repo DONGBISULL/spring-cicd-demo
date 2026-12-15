@@ -1,0 +1,36 @@
+name: Local Harbor Check
+
+# Mac 로컬 self-hosted runner + 로컬 Harbor 가 켜져 있을 때만 의미가 있으므로 수동 실행
+# 실행: GitHub > Actions > Local Harbor Check > Run workflow
+on:
+  workflow_dispatch:
+
+jobs:
+  harbor-test:
+    runs-on: self-hosted
+    environment: env
+    env:
+      HARBOR_SCHEME: http
+      HARBOR_REGISTRY: ${{ vars.HARBOR_REGISTRY }}
+      HARBOR_PROJECT: ${{ vars.HARBOR_PROJECT }}
+      HARBOR_USERNAME: ${{ secrets.HARBOR_USERNAME }}
+      HARBOR_PASSWORD: ${{ secrets.HARBOR_PASSWORD }}
+
+    steps:
+      - name: Harbor Connection Test
+        run: |
+          set -e
+          BASE_URL="${HARBOR_SCHEME}://${HARBOR_REGISTRY}"
+
+          echo "시크릿 확인"
+          echo "Harbor URL: $BASE_URL"
+          echo "Project: $HARBOR_PROJECT"
+          echo "Username: $HARBOR_USERNAME"
+
+          echo " 연결 "
+          if ! curl -f -s --connect-timeout 10 "$BASE_URL/api/v2.0/systeminfo" > /dev/null; then
+            echo "Cannot connect to Harbor at $BASE_URL"
+            echo "Check if Harbor is running and accessible from this runner"
+            exit 1
+          fi
+          echo " Harbor is accessible"

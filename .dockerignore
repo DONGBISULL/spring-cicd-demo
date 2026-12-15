@@ -1,0 +1,11 @@
+.git
+.github
+.gradle
+.idea
+build/*
+!build/libs
+harbor
+.env
+.env.*
+**/.DS_Store
+*.md
