@@ -9,5 +9,4 @@ public class SpringCicdDemoApplication {
     public static void main(String[] args) {
         SpringApplication.run(SpringCicdDemoApplication.class, args);
     }
-
 }

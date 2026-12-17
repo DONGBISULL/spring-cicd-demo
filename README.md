@@ -32,6 +32,16 @@ Settings → Secrets and variables → Actions
 | Variable | `DOCKERHUB_USERNAME` | Docker Hub 계정명 |
 | Secret | `DOCKERHUB_TOKEN` | Docker Hub Access Token |
 
+## 로컬 개발 설정
+
+clone 후 1회 실행 (커밋 전 자동 포맷 훅 활성화)
+
+```sh
+git config core.hooksPath .githooks
+```
+
+포맷 규칙과 훅 동작은 [DOC/code-format.md](DOC/code-format.md) 참고
+
 ## 엔드포인트
 
 - `GET /` : 인사 메시지

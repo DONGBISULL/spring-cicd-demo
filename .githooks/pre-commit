@@ -1,0 +1,7 @@
+#!/bin/sh
+# 커밋 전에 spotlessApply로 포맷하고, 스테이징된 Java 파일을 다시 add
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.java')
+[ -z "$files" ] && exit 0
+
+./gradlew spotlessApply -q || exit 1
+echo "$files" | xargs git add
