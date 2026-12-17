@@ -13,39 +13,25 @@ env:
 
 # 작업 목록 (GitHub 클라우드 runner 에서 실행)
 jobs:
-  test-job:
+  build-job:
     runs-on: ubuntu-latest
     steps:
       - name: 코드 받기
         uses: actions/checkout@v4
-
+      #  JDK 설정
       - name: setup jdk
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'zulu'
 
-      - name: 테스트 실행
-        run: ./gradlew test
-  build-job:
-    runs-on: ubuntu-latest
-    needs: test-job
-    steps:
-      # 현재 파일의 위치와 별개로 git action 워크플로우 파일 위치와 상관 없이 리포지토리 루트에서 실행
-      - name: checkout source code
-        uses: actions/checkout@v4
-
-      - name: setup jdk
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'zulu'
-
+      # 실행 권한 주기
       - name: Grant permission
         run: chmod +x ./gradlew
-      # 테스트 잡에서 실행하는 부분 제외
-      - name: Build with Gradle
-        run: ./gradlew build -x test
+
+      # 컴파일 1회 → 테스트 → jar 생성까지 한 번에
+      - name: Build & Test
+        run: ./gradlew build
 
   # 도커 이미지 빌드 후 Docker Hub 로 push (PR 에서는 실행 안 함)
   docker-job:
@@ -59,6 +45,7 @@ jobs:
         if: github.event_name == 'push'
         uses: docker/login-action@v3
         with:
+          # 레포지토리 설정 추가 setting -  secrets and variables
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
