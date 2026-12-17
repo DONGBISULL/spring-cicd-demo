@@ -1,35 +1,38 @@
 # spring-cicd-demo
 
-## Harbor kubernetes Helm 으로 설치
+GitHub Actions 로 Spring Boot 앱을 테스트 → 빌드 → Docker 이미지 push 하는 CI/CD 연습 프로젝트
 
-## Harbor 설치
+## 파이프라인
 
-```bash
-
-kubectl cluster-info
-
-# Helm 버전 확인
-helm version
-
+```text
+[개발자] git push (main)
+    │
+    ▼
+[GitHub Actions]
+  test-job ─▶ build-job ─▶ docker-job ─────────▶ deploy-job (예정)
+  (테스트)     (jar 빌드)   (이미지 빌드, push)    (SSH로 EC2 접속)
+                              │                      │
+                              ▼                      ▼
+                        [Docker Hub]  ◀── pull ── [EC2]
+                        계정/spring-cicd-demo:<SHA>   docker compose pull
+                                                     docker compose up -d
+                                                         │
+                                       사용자 ──▶ :80 ──▶ app 컨테이너 :8080
 ```
 
-### Harbor
+- PR 에서는 test / build / 이미지 빌드까지만 하고 push 는 하지 않음
+- 이미지 태그: `<SHA>`, `latest`
 
-- 컨테이너 이미지/관리
+## GitHub 레포 설정
 
-핵심 기능
-• 이미지 저장소(Registry): OCI 이미지/차트 저장, 태깅, 버전 관리
-• 보안/취약점 스캔: Trivy 등 스캐너 연동, CVE 보고서/정책(차단) 지원
+Settings → Secrets and variables → Actions
 
-### Helm
+| 종류 | 이름 | 값 |
+| --- | --- | --- |
+| Variable | `DOCKERHUB_USERNAME` | Docker Hub 계정명 |
+| Secret | `DOCKERHUB_TOKEN` | Docker Hub Access Token |
 
-- 쿠버네티스 패키지 매니저
+## 엔드포인트
 
-핵심 기능
-
-1. 배포 자동화
-   여러 구성 ( Deployment, Service, PVC, Ingress )을 하나의 chart 로 묶고 helm install 한 번에 배포 가능하도록 함
-2. 템플릿화
-   values.yaml 변수만 바꾸면 환경별 차이를 쉽게 적용
-3. 버전 관리 & 업그레이드/롤백
-   helm upgrade → 새 버전으로 교체
+- `GET /` : 인사 메시지
+- `GET /health` : `{"status": "UP"}`
