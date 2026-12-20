@@ -13,6 +13,18 @@ env:
 
 # 작업 목록 (GitHub 클라우드 runner 에서 실행)
 jobs:
+  # 타입체커/린터 추가
+  lint-job:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+      # Spotless : 코드 포맷을 자동으로 검사하고 맞추는 플러그인
+      - run: ./gradlew spotlessCheck
+
   build-job:
     runs-on: ubuntu-latest
     steps:
