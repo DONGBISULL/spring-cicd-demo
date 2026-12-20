@@ -40,7 +40,7 @@ clone 후 1회 실행 (커밋 전 자동 포맷 훅 활성화)
 git config core.hooksPath .githooks
 ```
 
-포맷 규칙과 훅 동작은 [DOC/code-format.md](DOC/code-format.md) 참고
+포맷 규칙과 pre-commit 훅 동작은 [DOC/code-format.md](@DOC/code-format.md), 훅 설정과 다른 훅 예시는 [DOC/git-hooks.md](@DOC/git-hooks.md) 참고
 
 ## 엔드포인트
 
